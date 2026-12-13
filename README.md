@@ -13,7 +13,7 @@
 需要 Xcode、iOS 模拟器和命令行工具。App 最低部署版本为 iOS 16，支持横竖屏布局。以下步骤无需开发者证书、实物灯带、米家账号或 Home Assistant。
 
 ```sh
-git clone https://github.com/Vectracast/SU7-Glow.git
+git clone https://github.com/JasonShips/SU7-Glow.git
 cd SU7-Glow
 open mobile/Glow.xcodeproj
 make demo
