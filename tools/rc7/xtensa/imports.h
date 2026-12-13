@@ -1,0 +1,6 @@
+#define new_socket INDIRECT(new_socket,0x401a6748u)
+#define bind_socket INDIRECT(bind_socket,0x401a621cu)
+#define read_udp INDIRECT(read_udp,0x401a6494u)
+#define write_udp INDIRECT(write_udp,0x401a6584u)
+#define close_socket INDIRECT(close_socket,0x401a62c0u)
+#define swap_ip INDIRECT(swap_ip,0x401a6fe0u)

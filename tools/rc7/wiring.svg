@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" width="1080" height="700" role="img" aria-labelledby="title desc">
+<title id="title">SU7 Glow · 车外台架三线接法</title>
+<desc id="desc">控制板背面朝自己，线束朝上。转接器 GND 接 TP5，RXD 接 TP7，TXD 接 TP8。TP9 通过一千欧电阻临时接 TP5，用于上电进入下载模式。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a25512"/></marker>
+  <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006bc7"/></marker>
+  <circle id="pad" r="12" fill="#f6c16b" stroke="#fff" stroke-width="2"/>
+</defs>
+<rect width="1080" height="700" rx="22" fill="#f4f7fb"/>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#14263a">
+<text x="42" y="57" font-size="34" font-weight="700">SU7 Glow  ·  车外台架接线</text>
+<text x="1035" y="54" text-anchor="end" font-size="21" fill="#546178">RC7   /   ESP32   /   3.3 V UART</text>
+<path d="M42 84H1038" stroke="#d2dce7" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="166" y="135" font-size="24" font-weight="650">USB 转 TTL</text>
+<rect x="40" y="165" width="248" height="328" rx="18" fill="#20344a"/>
+<text x="164" y="210" font-size="24" fill="#fff">CH340G</text>
+<g font-size="23" font-weight="600" fill="#fff" text-anchor="end">
+<text x="222" y="270">GND</text><text x="222" y="341">RXD</text><text x="222" y="411">TXD</text>
+</g>
+<g fill="#9caec0" font-size="19"><text x="164" y="464">3V3 / 5V 均悬空</text></g>
+<g transform="translate(0 -3)"><use href="#pad" x="259" y="265"/><use href="#pad" x="259" y="336"/><use href="#pad" x="259" y="406"/></g>
+<text x="754" y="134" font-size="24" font-weight="650">控制板背面朝自己　↑ 线束朝上</text>
+<rect x="470" y="165" width="568" height="171" rx="18" fill="#154c46"/>
+<text x="754" y="208" font-size="20" fill="#b7e1d4">按实物丝印核对左下方的七个测试点</text>
+<g font-size="21" fill="#fff" font-weight="650">
+<text x="520" y="253">TP5</text><text x="598" y="253">TP7</text><text x="676" y="253">TP8</text>
+<text x="754" y="253">TP12</text><text x="832" y="253">TP11</text><text x="910" y="253">TP9</text><text x="988" y="253">TP10</text>
+</g>
+<g font-size="18" fill="#d6eadd">
+<text x="520" y="282">GND</text><text x="598" y="282">TXD0</text><text x="676" y="282">RXD0</text>
+<text x="754" y="282">空</text><text x="832" y="282">空</text><text x="910" y="282">GPIO0</text><text x="988" y="282">空</text>
+</g>
+<g fill="none" stroke-width="6" stroke-linejoin="round">
+<path d="M272 262H407V361H520V310" stroke="#485e75"/>
+<path d="M598 310V411H371V333H277" stroke="#006bc7" marker-end="url(#blue)"/>
+<path d="M272 403H338V461H676V328" stroke="#a25512" marker-end="url(#arrow)"/>
+<path d="M443 361V526H603M789 526H910V310" stroke="#9944ac" stroke-dasharray="10 8"/>
+<path d="M443 405V417M443 455V467" stroke="#f4f7fb" stroke-width="12"/>
+<path d="M443 403V418M443 453V469" stroke="#9944ac" stroke-width="5"/>
+</g>
+<circle cx="443" cy="361" r="7" fill="#485e75"/>
+<use href="#pad" x="520" y="310"/><use href="#pad" x="598" y="310"/><use href="#pad" x="676" y="310"/><use href="#pad" x="754" y="310"/><use href="#pad" x="832" y="310"/><use href="#pad" x="910" y="310"/><use href="#pad" x="988" y="310"/>
+<rect x="603" y="501" width="186" height="50" rx="8" fill="#f9f0ff" stroke="#9944ac" stroke-width="3"/>
+<text x="696" y="535" font-weight="650" font-size="23" fill="#723689">1 kΩ 临时下拉</text>
+<text x="680" y="584" font-size="21" fill="#723689">上电约 1 秒后移除紫色连接，保留 GND</text>
+</g>
+<rect x="38" y="610" width="1004" height="63" rx="12" fill="#ffeadf"/>
+<text x="540" y="651" text-anchor="middle" font-size="23" fill="#8c3509" font-weight="650">断电接线　·　确认 TXD 为 3.3 V 逻辑　·　控制板仅由原厂 Type-C 供电</text>
+</g></svg>

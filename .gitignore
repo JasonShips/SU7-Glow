@@ -29,3 +29,8 @@ tmp/
 output/
 .venv/
 __pycache__/
+SU7-Glow-Backups/
+*.partial
+device.json
+touch-*
+*.part

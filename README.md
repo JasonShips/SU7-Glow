@@ -6,7 +6,15 @@
 | --- | --- |
 | ![iPhone Duo 模拟器上的全车常驻与灯效库入口](docs/home.png) | ![iPhone Duo 模拟器上的颜色、点亮区域和结束动作设置](docs/mapping.png) |
 
-> 非官方个人项目，与小米没有隶属关系。公开版面向本机模拟和车外台架研究。原厂灯盒没有本项目定义的 UDP 接口。仓库只包含自主开发的代码、测试和设计资料，不提供原厂固件、设备备份、刷机补丁或签名包。
+> 非官方个人项目，与小米没有隶属关系。公开版面向本机模拟和车外台架研究。原厂灯盒没有本项目定义的 UDP 接口。仓库提供本地生成工具，不提供原厂镜像、设备备份或签名包。
+
+## RC7 车外台架工具包
+
+**[下载 ZIP](https://github.com/JasonShips/SU7-Glow/releases/download/rc7-kit-v1/SU7-Glow-RC7-Kit-v1.zip)**　·　[接线图与安装、恢复教程](tools/rc7/README.md)　·　[校验值与发布说明](https://github.com/JasonShips/SU7-Glow/releases/tag/rc7-kit-v1)
+
+解压后先打开 START-HERE.html。Mac 双击 Start-Mac.command，Windows 双击 Start-Windows.cmd。需要 Python 3，建议 3.11 或 3.12。默认只备份和检查，写入需单独确认。助手从自己的灯盒读取数据，不接受他人预制固件。
+
+仅支持通过精确校验的 4 MiB 经典 ESP32 备用盒。原厂直升和自动恢复只通过离线模拟。RC7 会过滤所有来源的 3.10 关灯写入，可能影响启动及 OTA。局域网控制无认证。只限与车辆断开的台架测试。
 
 ## 在 Mac 上体验
 

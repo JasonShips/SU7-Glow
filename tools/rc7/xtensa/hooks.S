@@ -1,0 +1,19 @@
+.begin no-transform
+.section .rgb,"ax"
+    l32i a10,a1,0
+    call8 select_color
+    bnez a10, report
+.section .consume,"ax"
+    call8 receive
+.section .direct1,"ax"
+    call8 receive
+.section .direct2,"ax"
+    call8 receive
+.section .pixels,"ax"
+    mov.n a12,a7
+    mov.n a11,a6
+    mov.n a10,a5
+    call8 render
+.section .check,"ax"
+    call8 control_lookup
+.end no-transform
