@@ -1,0 +1,40 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; objectVersion = 56; classes = {}; objects = {
+000000000000000000000010 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0;}; };
+000000000000000000000011 = {isa = XCBuildConfiguration; name = Release; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0;}; };
+000000000000000000000012 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000010,000000000000000000000011,); defaultConfigurationName = Release; };
+000000000000000000000020 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = Glow; SWIFT_OBJC_BRIDGING_HEADER = App/Bridge.h; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; MARKETING_VERSION = 2.2.1; CURRENT_PROJECT_VERSION = 12; INFOPLIST_KEY_CFBundleShortVersionString = 2.2.1; INFOPLIST_KEY_CFBundleVersion = 12; PRODUCT_BUNDLE_IDENTIFIER = org.example.SU7Glow; TARGETED_DEVICE_FAMILY = 1; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "用于搜索当前 Wi-Fi 下的底盘灯盒、读取状态，并按你的操作开关灯或切换灯效。";
+INFOPLIST_KEY_CFBundleDisplayName = "底盘灯"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";}; };
+000000000000000000000021 = {isa = XCBuildConfiguration; name = Release; buildSettings = {PRODUCT_NAME = Glow; SWIFT_OBJC_BRIDGING_HEADER = App/Bridge.h; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; MARKETING_VERSION = 2.2.1; CURRENT_PROJECT_VERSION = 12; INFOPLIST_KEY_CFBundleShortVersionString = 2.2.1; INFOPLIST_KEY_CFBundleVersion = 12; PRODUCT_BUNDLE_IDENTIFIER = org.example.SU7Glow; TARGETED_DEVICE_FAMILY = 1; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic;
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = "用于搜索当前 Wi-Fi 下的底盘灯盒、读取状态，并按你的操作开关灯或切换灯效。";
+INFOPLIST_KEY_CFBundleDisplayName = "底盘灯"; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";}; };
+000000000000000000000022 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000020,000000000000000000000021,); defaultConfigurationName = Release; };
+000000000000000000000030 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Glow.swift; sourceTree = "<group>"; };
+000000000000000000000040 = {isa = PBXBuildFile; fileRef = 000000000000000000000030; };
+000000000000000000000031 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Probe.swift; sourceTree = "<group>"; };
+000000000000000000000041 = {isa = PBXBuildFile; fileRef = 000000000000000000000031; };
+000000000000000000000032 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Bench.swift; sourceTree = "<group>"; };
+000000000000000000000042 = {isa = PBXBuildFile; fileRef = 000000000000000000000032; };
+000000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/GlowLink.swift; sourceTree = "<group>"; };
+000000000000000000000043 = {isa = PBXBuildFile; fileRef = 000000000000000000000033; };
+000000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Studio.swift; sourceTree = "<group>"; };
+000000000000000000000044 = {isa = PBXBuildFile; fileRef = 000000000000000000000034; };
+000000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Controls.swift; sourceTree = "<group>"; };
+000000000000000000000045 = {isa = PBXBuildFile; fileRef = 000000000000000000000035; };
+000000000000000000000036 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/Model.swift; sourceTree = "<group>"; };
+000000000000000000000046 = {isa = PBXBuildFile; fileRef = 000000000000000000000036; };
+000000000000000000000037 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = App/Renderer.c; sourceTree = "<group>"; };
+000000000000000000000047 = {isa = PBXBuildFile; fileRef = 000000000000000000000037; };
+000000000000000000000038 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = App/Assets.xcassets; sourceTree = "<group>"; };
+000000000000000000000048 = {isa = PBXBuildFile; fileRef = 000000000000000000000038; };
+000000000000000000000050 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Glow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+000000000000000000000051 = {isa = PBXGroup; children = (000000000000000000000050,); name = Products; sourceTree = "<group>"; };
+000000000000000000000052 = {isa = PBXGroup; children = (000000000000000000000030,000000000000000000000031,000000000000000000000032,000000000000000000000033,000000000000000000000034,000000000000000000000035,000000000000000000000036,000000000000000000000037,000000000000000000000038,000000000000000000000051,); sourceTree = "<group>"; };
+000000000000000000000060 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000040,000000000000000000000041,000000000000000000000042,000000000000000000000043,000000000000000000000044,000000000000000000000045,000000000000000000000046,000000000000000000000047,); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000061 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000048,); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000070 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000022; buildPhases = (000000000000000000000060,000000000000000000000061,); buildRules = (); dependencies = (); name = Glow; productName = Glow; productReference = 000000000000000000000050; productType = "com.apple.product-type.application"; };
+000000000000000000000080 = {isa = PBXProject; buildConfigurationList = 000000000000000000000012; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en,Base,); mainGroup = 000000000000000000000052; productRefGroup = 000000000000000000000051; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000070,); };
+}; rootObject = 000000000000000000000080; }

@@ -1,0 +1,3 @@
+*.step -diff linguist-generated=true
+*.stl binary
+*.png binary
