@@ -14,6 +14,7 @@ import SwiftUI
         .alert(item: $box.notice) { n in
           Alert(title: Text(n.text), dismissButton: .default(Text("好")))
         }
+        .onOpenURL { box.openFirmware($0) }
         .onAppear {
           #if targetEnvironment(simulator)
             if box.lan.simulation {
@@ -38,7 +39,7 @@ import SwiftUI
           box.find()
         }
         .onChange(of: phase) { p in
-          if p == .active && !box.busy && !box.address.isEmpty { box.find() }
+          if p == .active && !box.upgrading && !box.busy && !box.address.isEmpty { box.find() }
         }
     }
   }
@@ -384,8 +385,8 @@ struct Dashboard: View {
         }
         if box.lib.six {
           HStack {
-            Circle().fill(Color(rgb: swatches[box.lib.swap ? 4 : 5])).frame(width: 13, height: 13)
-            Text(hues[box.lib.swap ? 4 : 5] + " · " + box.lib.work(box.lib.steady).name).lineLimit(
+            Circle().fill(Color(rgb: box.swatch(box.lib.swap ? 4 : 5))).frame(width: 13, height: 13)
+            Text(box.hue(box.lib.swap ? 4 : 5) + " · " + box.lib.work(box.lib.steady).name).lineLimit(
               1)
             Spacer()
             Button(box.synced ? "已同步" : "联动设置") { box.tab = 1 }

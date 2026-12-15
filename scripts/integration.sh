@@ -26,3 +26,6 @@ for client in client flow; do
     kill -0 "$pid"
     stop_server
 done
+
+swiftc -D GLOW_MODEL mobile/App/{Update,WireUpdate}.swift mobile/Tests/Update/main.swift -o "$work/update"
+"$work/update" mobile/App/Glow-RC9-lab.glow

@@ -111,7 +111,7 @@ final class GlowLink {
     studio(payload, version: 4, done)
   }
   func studio(_ payload: [Int], version: Int, _ done: @escaping ([Int]) -> Void) {
-    guard version == 4 || version == 5, let op = payload.first, (0...3).contains(op),
+    guard (4...6).contains(version), let op = payload.first, (0...3).contains(op),
       payload.count == [1, 101, 401, 1][op] || (op == 2 && payload.count == 501),
       payload.allSatisfy({ (0...255).contains($0) }), socket == nil, ready,
       op == 0 || supportsStudio

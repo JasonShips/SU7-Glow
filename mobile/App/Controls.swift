@@ -14,6 +14,26 @@ struct Notice: Identifiable {
     }
   }
   @Published var tab = 0
+  #if os(iOS)
+  @Published var incoming: FirmwareDocument?
+  @Published var upgrading = false
+  private var openRequest = UUID()
+  func openFirmware(_ url: URL) {
+    guard !upgrading, url.isFileURL, url.pathExtension.lowercased() == "glow" else { return }
+    let request = UUID()
+    openRequest = request
+    Task {
+      do {
+        let document = try await Task.detached { try FirmwareDocument(url) }.value
+        guard !upgrading, openRequest == request else { return }
+        tab = 3
+        incoming = document
+      } catch {
+        if openRequest == request { tell(error.localizedDescription) }
+      }
+    }
+  }
+  #endif
   @Published var busy = false
   @Published var online = false
   @Published var on = false
@@ -26,7 +46,15 @@ struct Notice: Identifiable {
   @Published var digest: UInt32 = 0
   @Published var notice: Notice?
   let lan = GlowLink(), finder = LampFinder()
-  var synced: Bool { online && enabled && lib.maps.map(checksum) == digest }
+  var tasks: Bool { version >= 6 }
+  var missing: Int? { tasks ? lib.missingTask : lib.missing }
+  func hue(_ tile: Int) -> String {
+    tasks ? taskHues[tile < 4 ? lib.triggers[tile] : tile] : hues[tile]
+  }
+  func swatch(_ tile: Int) -> String {
+    tasks ? taskSwatches[tile < 4 ? lib.triggers[tile] : tile] : swatches[tile]
+  }
+  var synced: Bool { online && enabled && lib.maps(for: version).map(checksum) == digest }
   var status: String { online ? (on ? "已连接 · 已开灯" : "已连接 · 已关灯") : (busy ? "连接中…" : "未连接") }
   func tell(_ text: String) { notice = Notice(text: text) }
   func find(_ mode: String = "resume") {
@@ -52,6 +80,12 @@ struct Notice: Identifiable {
       case "found": connect(value)
       default:
         busy = false
+        #if os(iOS)
+        if mode == "resume", !upgrading, !Bench.identifierHash.isEmpty, InstallReceipt.load()?.pending == true {
+          find("search")
+          return
+        }
+        #endif
         message = value.isEmpty ? "请连接灯盒所在的 Wi-Fi" : value
       }
     }
@@ -62,8 +96,13 @@ struct Notice: Identifiable {
     Task {
       defer { busy = false }
       guard await powerRead() else { return }
-      let v = await packet([0], 5)
-      if !v.isEmpty { version = 5 } else if !(await packet([0], 4)).isEmpty { version = 4 }
+      version = 0
+      for candidate in (lan.simulation ? [5, 4] : [6, 5, 4]) {
+        if !(await packet([0], candidate)).isEmpty {
+          version = candidate
+          break
+        }
+      }
       message = version == 0 ? "未检测到自定义灯效接口" : "已连接灯盒"
     }
   }
@@ -146,7 +185,7 @@ struct Notice: Identifiable {
       find("search")
       return
     }
-    let previous = lib.maps
+    let previous = lib.maps(for: version)
     lib.steady = i
     play(lib.work(i), whole: true, previous: previous)
   }
@@ -160,7 +199,7 @@ struct Notice: Identifiable {
       }
       // Persist only when all other records still match the device. Never
       // overwrite mappings made from a different phone or pending local edits.
-      if whole, plan.six, version == 5, let old = previous, let next = plan.maps, old != next,
+      if whole, plan.six, version >= 5, let old = previous, let next = plan.maps(for: version), old != next,
         !(await packet([0])).isEmpty, enabled, digest == checksum(old), active <= 1
       {
         guard check(await packet([2] + next).first) else { return }
@@ -190,19 +229,19 @@ struct Notice: Identifiable {
   func sync(_ disable: Bool = false) {
     let plan = lib
     run { [self] in
-      guard version > 0 && (disable || version == 5 || !plan.policies.contains(where: { $0 > 0 }))
+      guard version > 0 && (disable || version >= 5 || !plan.policies.contains(where: { $0 > 0 }))
       else {
         tell("独立联动需要 RC5 固件。原有成对联动仍可在 RC4 使用。")
         return
       }
-      guard disable || plan.maps != nil else {
+      guard disable || plan.maps(for: version) != nil else {
         tell("先补齐四个不同的触发色")
         return
       }
-      let result = await packet(disable ? [3] : [2] + (plan.maps ?? []))
+      let result = await packet(disable ? [3] : [2] + (plan.maps(for: version) ?? []))
       guard check(result.first) else { return }
       guard !(await packet([0])).isEmpty,
-        disable ? !enabled : (enabled && digest == plan.maps.map(checksum))
+        disable ? !enabled : (enabled && digest == plan.maps(for: version).map(checksum))
       else {
         tell("未通过读回核对，请刷新灯盒。")
         return

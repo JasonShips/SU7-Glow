@@ -4,6 +4,16 @@ let old =
   #"{"items":[],"colors":[1,0,3,2],"codes":["E6C332","FF66AA","00ABCD","FF6600"],"fx":[1,22,8,23],"after":[0,2],"six":true,"steady":8}"#
 var lib = Library.decode(old)
 let oldBytes = lib.maps!
+var taskLib = lib
+precondition(taskLib.maps(for: 6)?[1] == 0x29)
+taskLib.setTrigger(6, for: 1)
+precondition(taskLib.missingTask == 1 && taskLib.maps(for: 6) == nil)
+taskLib.taskValues[6] = "8900AA"
+precondition(taskLib.maps(for: 6)?[1] == 0x89 && taskLib.maps(for: 5) == oldBytes)
+taskLib.setTrigger(0, for: 1)
+precondition(taskLib.triggers == [6,0,2,3])
+precondition(taskLib == Library.decode(String(data: try! JSONEncoder().encode(taskLib), encoding: .utf8)))
+print("RC7 and v6 mapping isolation, calibration and trigger swap OK")
 precondition(
   oldBytes.count == 500 && oldBytes[300] == 33 && oldBytes[1] == 255 && oldBytes[101] == 230)
 precondition(lib.policies == [0, 0, 0, 0])

@@ -4,3 +4,5 @@
 tools/rc7/*.cmd text eol=crlf
 tools/rc7/*.command text eol=lf
 tools/rc7/sections.json text eol=lf
+
+*.glow binary

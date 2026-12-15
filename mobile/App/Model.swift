@@ -86,6 +86,11 @@ let presets = [
 let hues = ["极光幻黄", "沙粉流金", "清澈海蓝", "温暖香橙", "日出丹霞", "晶莹白雪", "冷杉丛林", "璀璨洋红"]
 let swatches = ["ecac46", "f2adaf", "71c6cc", "dc885d", "c32b43", "fcf3f4", "95d594", "d84783"]
 let reserved = ["000000", "FFFFFF", "29FCA1", "FA0000", "E62F94"]
+let taskHues = ["极光幻黄", "冷杉丛林", "清澈海蓝", "温暖香橙", "璀璨洋红", "晶莹白雪", "迷幻紫雾", "静谧星蓝"]
+let taskSwatches = ["ecac46", "95d594", "71c6cc", "dc885d", "d84783", "fcf3f4", "b49aec", "637fe2"]
+let taskChoices = [2, 1, 6, 3, 7, 0]
+let taskCodes = ["E6C332", "29FCA1", "0AFCED", "EBAF55", "E62F94", "FFFFFF", "", ""]
+let taskReserved = ["000000", "FFFFFF", "FA0000", "E62F94"]
 let legacy = ["左转开始", "左转结束", "右转开始", "右转结束"]
 let amber = Clip(
   name: "琥珀双闪", group: 4, m: 14, colors: ["#FFAD28"], speed: 80, n: 1, zone: 0, dir: 0, fade: 0,
@@ -137,6 +142,7 @@ func checksum(_ bytes: [Int]) -> UInt32 {
 struct Library: Codable, Equatable {
   var items = [Work](), colors = [0, 1, 2, 3], fx = [8, -1, 8, 6], after = [0, 0],
     codes = ["", "", "", ""], six = true, swap = false, steady = 0
+  var triggers = [0, 1, 2, 3], taskValues = taskCodes
   // 0 keeps a legacy start/end pair on its original slot.
   var policies = [6, 6, 6, 4], sides = [1, 5, 2, 5]
   static func decode(_ text: String?) -> Self {
@@ -156,6 +162,13 @@ struct Library: Codable, Equatable {
     if let a = obj["colors"] as? [Int], a.sorted() == [0, 1, 2, 3] { x.colors = a }
     if let a = obj["codes"] as? [String], a.count == 4 {
       x.codes = a.map { String($0.prefix(6)).uppercased() }
+    }
+    if let a = obj["triggers"] as? [Int], a.count == 4, Set(a).count == 4,
+      a.allSatisfy({ taskChoices.contains($0) }) { x.triggers = a }
+    if let a = (obj["taskValues"] ?? obj["codes"]) as? [String], a.count == taskCodes.count {
+      for i in taskChoices { x.taskValues[i] = String(a[i].prefix(6)).uppercased() }
+    } else {
+      for i in [0, 2, 3] where !x.codes[i].isEmpty { x.taskValues[i] = x.codes[i] }
     }
     if let a = obj["after"] as? [Int], a.count == 2, a.allSatisfy({ (0...2).contains($0) }) {
       x.after = a
@@ -180,6 +193,19 @@ struct Library: Codable, Equatable {
     if items.indices.contains(i - 25) { return items[i - 25] }
     return Work(presets[presets.indices.contains(i) ? i : 0])
   }
+  mutating func setTrigger(_ hue: Int, for tile: Int) {
+    guard taskChoices.contains(hue), triggers.indices.contains(tile) else { return }
+    if let other = triggers.firstIndex(of: hue) { triggers.swapAt(other, tile) }
+    else { triggers[tile] = hue }
+  }
+  func validCode(_ hex: String, for tile: Int) -> Bool {
+    hex.range(of: "^[0-9A-F]{6}$", options: .regularExpression) != nil
+      && !taskReserved.contains(hex)
+      && !triggers.indices.contains { $0 != tile && taskValues[triggers[$0]] == hex }
+  }
+  var missingTask: Int? {
+    triggers.indices.first { !validCode(taskValues[triggers[$0]], for: $0) }
+  }
   var missing: Int? {
     codes.indices.first { i in
       codes[i].range(of: "^[0-9A-F]{6}$", options: .regularExpression) == nil
@@ -187,12 +213,16 @@ struct Library: Codable, Equatable {
     }
   }
   var maps: [Int]? {
-    guard missing == nil else { return nil }
+    maps(for: 5)
+  }
+  func maps(for version: Int) -> [Int]? {
+    guard (version >= 6 ? missingTask : missing) == nil else { return nil }
+    let selectedCodes = version >= 6 ? triggers.map { taskValues[$0] } : codes
     var result = [Int]()
     for i in 0..<4 {
       let paired = policies[i] == 0
       let flag = paired ? (i % 2 == 1 ? after[i / 2] : 0) : policies[i]
-      result += work(fx[i]).bytes(codes[colors[i]], flag, paired ? nil : sides[i])
+      result += work(fx[i]).bytes(selectedCodes[colors[i]], flag, paired ? nil : sides[i])
     }
     if six { result += work(steady).bytes(swap ? "FA0000" : "FFFFFF", 0, 0) }
     return result

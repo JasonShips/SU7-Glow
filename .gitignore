@@ -34,3 +34,6 @@ SU7-Glow-Backups/
 device.json
 touch-*
 *.part
+
+*.glow
+!mobile/App/Glow-RC9-lab.glow

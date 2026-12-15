@@ -163,8 +163,8 @@ struct Mapping: View {
                 selected = k
               } label: {
                 HStack(spacing: 8) {
-                  Circle().fill(Color(rgb: swatches[k])).frame(width: 15, height: 15)
-                  Text(hues[k]).font(.subheadline.weight(.medium)).minimumScaleFactor(0.8)
+                  Circle().fill(Color(rgb: box.swatch(k))).frame(width: 15, height: 15)
+                  Text(box.hue(k)).font(.subheadline.weight(.medium)).minimumScaleFactor(0.8)
                     .lineLimit(1)
                   Spacer(minLength: 0)
                   if selected == k {
@@ -205,7 +205,7 @@ struct Mapping: View {
           } label: {
             HStack {
               Text(
-                box.lib.missing != nil
+                box.missing != nil
                   ? "校准触发色" : box.synced ? "已同步 · 已开启" : box.enabled ? "修改待保存" : "联动未开启")
               Spacer()
               Text(box.lib.six ? "常驻和关灯" : "四项联动")
@@ -224,12 +224,12 @@ struct Mapping: View {
           }
           Primary(
             title: !box.online
-              ? "连接灯盒" : box.lib.missing != nil ? "校准触发色" : box.synced ? "已保存到灯盒" : "保存到灯盒"
+              ? "连接灯盒" : box.missing != nil ? "校准触发色" : box.synced ? "已保存到灯盒" : "保存到灯盒"
           ) {
             if !box.online {
               box.tab = 3
               box.find("search")
-            } else if box.lib.missing != nil {
+            } else if box.missing != nil {
               settings = true
             } else if box.enabled {
               replace = true
@@ -259,7 +259,7 @@ struct Mapping: View {
     .sheet(isPresented: $picker) {
       LibraryPicker(id: box.lib.fx[i], side: side) { box.lib.fx[i] = $0 }
     }
-    .sheet(isPresented: $settings) { MapSettings() }
+    .sheet(isPresented: $settings) { if box.tasks { TaskSettings() } else { MapSettings() } }
   }
   var actionRows: some View {
     VStack(spacing: 0) {
@@ -317,6 +317,130 @@ struct MenuLine: ViewModifier {
     }.frame(minHeight: 44)
   }
 }
+struct TaskSettings: View {
+  @EnvironmentObject var box: Controller
+  @Environment(\.dismiss) var close
+  @State var confirm = false
+  @State var color = 0
+  @State var code = ""
+  var triggerSettings: some View {
+    Section {
+      ForEach(0..<4, id: \.self) { slot in
+        let tile = box.lib.colors[slot]
+        let side = box.lib.sides[slot]
+        let region = side == 1 ? "左侧" : side == 2 ? "右侧" : "双侧"
+        let name = box.lib.policies[slot] == 0 ? legacy[slot] : "联动 \(tile + 1) · " + region
+        Picker(selection: Binding(
+          get: { box.lib.triggers[tile] },
+          set: { hue in
+            box.lib.setTrigger(hue, for: tile)
+            color = box.lib.missingTask ?? tile
+            code = box.lib.taskValues[box.lib.triggers[color]]
+          }
+        )) {
+          ForEach(taskChoices, id: \.self) { hue in
+            Text(taskHues[hue] + (box.lib.taskValues[hue].isEmpty ? " · 需校准" : "")).tag(hue)
+          }
+        } label: {
+          HStack {
+            Circle().fill(Color(rgb: taskSwatches[box.lib.triggers[tile]])).frame(width: 12, height: 12)
+            Text(name)
+          }
+        }
+      }
+    } header: {
+      Text("超级任务触发色")
+    } footer: {
+      Text("车机选「底盘灯驻车点亮颜色」，与这里保持一致。选已用颜色会互换。完成后回到联动页保存到灯盒。")
+    }
+  }
+  var calibrate: some View {
+    Section {
+      Picker("需要校准", selection: $color) {
+        ForEach(0..<4, id: \.self) {
+          let hue = box.lib.triggers[$0]
+          Text(taskHues[hue] + (box.lib.taskValues[hue].isEmpty ? " · 未记录" : "")).tag($0)
+        }
+      }
+      .onChange(of: color) { k in code = box.lib.taskValues[box.lib.triggers[k]] }
+      Button(box.busy ? "正在读取…" : "读取最近颜色") { box.refresh() }.disabled(!box.online || box.busy)
+      if !box.busy && box.online && !box.latest.isEmpty && !taskReserved.contains(box.latest) {
+        Button("使用最近颜色 #" + box.latest) { code = box.latest }
+      }
+      TextField("六位 RGB", text: $code).textInputAutocapitalization(.characters)
+        .autocorrectionDisabled()
+      let hex = code.uppercased().replacingOccurrences(of: "#", with: "")
+      let valid = box.lib.validCode(hex, for: color)
+      Button("确认" + taskHues[box.lib.triggers[color]]) {
+        box.lib.taskValues[box.lib.triggers[color]] = hex
+        if let n = box.lib.missingTask { color = n } else { close() }
+      }.disabled(!valid)
+      if !hex.isEmpty && !valid { Text("请使用不同的六位色值，避开黑、白、日出丹霞和璀璨洋红。").font(.caption) }
+    } header: {
+      Text("校准触发色")
+    } footer: {
+      Text("请在车机或米家选择上面指定的颜色，再读取并确认。默认四种颜色已填好。")
+    }
+  }
+  var body: some View {
+    NavigationStack {
+      Form {
+        triggerSettings
+        if box.lib.missingTask != nil { calibrate }
+        Section {
+          Toggle("常驻和关灯触发色", isOn: $box.lib.six)
+          if box.lib.six {
+            LabeledContent("全车常驻", value: taskHues[box.lib.swap ? 4 : 5])
+            LabeledContent("关灯", value: taskHues[box.lib.swap ? 5 : 4])
+            Button("互换这两个颜色") { box.lib.swap.toggle() }
+          }
+        } footer: {
+          Text("常驻灯效在首页选择。米家「日出丹霞」沿用「璀璨洋红」的动作。关闭后只保存四个联动颜色。")
+        }
+        Section {
+          ForEach(0..<2, id: \.self) { k in
+            Toggle(
+              k == 0 ? "左转开始和结束" : "右转开始和结束",
+              isOn: Binding(
+                get: { box.lib.policies[2 * k] == 0 },
+                set: { paired in
+                  let j = 2 * k
+                  if paired {
+                    for n in j...j + 1 {
+                      box.lib.policies[n] = 0
+                      box.lib.sides[n] = k + 1
+                    }
+                  } else {
+                    box.lib.independent(j)
+                  }
+                }))
+          }
+        } header: {
+          Text("转向配对")
+        } footer: {
+          Text("开启后，上方两种颜色分别控制开始和结束。关闭后可单独设置点亮区域和播放方式。")
+        }
+        if box.lib.missingTask == nil { calibrate }
+        if box.enabled {
+          Button("关闭灯盒联动", role: .destructive) { confirm = true }.disabled(box.busy)
+        }
+      }.navigationTitle("联动设置").navigationBarTitleDisplayMode(.inline)
+        .toolbar { Button("完成") { close() } }
+        .scrollDismissesKeyboard(.interactively)
+        .onAppear {
+          color = box.lib.missingTask ?? 0
+          code = box.lib.taskValues[box.lib.triggers[color]]
+        }
+        .confirmationDialog("关闭后手机保留设置", isPresented: $confirm, titleVisibility: .visible) {
+          Button("关闭联动", role: .destructive) {
+            close()
+            box.sync(true)
+          }
+        }
+    }
+  }
+}
+
 struct MapSettings: View {
   @EnvironmentObject var box: Controller
   @Environment(\.dismiss) var close
@@ -664,6 +788,7 @@ struct ClipForm: View {
   }
 }
 struct Device: View {
+  @State private var showUpdate = false
   @EnvironmentObject var box: Controller
   @State var ip = ""
   @State var level = 80.0
@@ -673,6 +798,7 @@ struct Device: View {
 
   private func bind(_ hash: String?) {
     probe.cancel()
+    UserDefaults.standard.removeObject(forKey: InstallReceipt.key)
     Bench.bind(hash)
     deviceID = ""
     bound = hash != nil
@@ -687,7 +813,7 @@ struct Device: View {
           if box.online {
             LabeledContent("联动", value: box.synced ? "已同步" : box.enabled ? "与手机设置不同" : "未开启")
             LabeledContent(
-              "控制接口", value: box.version == 5 ? "v5 · 独立联动" : box.version == 4 ? "兼容模式" : "仅开关")
+              "控制接口", value: box.tasks ? "v6 · 超级任务" : box.version == 5 ? "v5 · 独立联动" : box.version == 4 ? "兼容模式" : "仅开关")
             HStack {
               Button("开灯") { box.switchLamp(true) }
               Spacer()
@@ -743,24 +869,35 @@ struct Device: View {
                 Button {
                   box.classic(i + 1, Int(level))
                 } label: {
-                  let pair = [[6, 7], [7, 5], [6, 4], [7, 4], [7, 6], [6, 5]][i]
-                  VStack(alignment: .leading) {
-                    Text(["五色环绕", "蓝色流水", "火焰追逐", "金色流星", "粉色渐变", "冰雪流光"][i])
-                    Text(hues[pair[0]] + " → " + hues[pair[1]]).font(.caption).foregroundStyle(
-                      .secondary)
-                  }
+                  Text(["五色环绕", "蓝色流水", "火焰追逐", "金色流星", "粉色渐变", "冰雪流光"][i])
                 }
               }
-              Text("米家快捷选色需常亮，间隔约 1 秒。常驻和关灯触发色优先。").font(.footnote)
+              Text("开灯后直接点选灯效。要用米家或超级任务触发，请在「颜色联动」里设置单个颜色。").font(.footnote)
             }
           }
         }
         Section {
-          LabeledContent("版本", value: "2.2.1 (12)")
+          Button { showUpdate = true } label: {
+            HStack {
+              Text("固件升级").foregroundStyle(.primary)
+              Spacer()
+              Text(box.incoming == nil ? "Wi-Fi" : "有待验证的文件").foregroundStyle(.secondary)
+              Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
+            }
+          }.buttonStyle(.plain)
+          LabeledContent("App 版本", value: "2.5.2 (21)")
         } footer: {
           Text("仅在可信 Wi-Fi 和车外台架使用。灯盒的局域网控制无需认证。")
         }
       }.disabled(box.busy).navigationTitle("我的").scrollDismissesKeyboard(.interactively)
+      .navigationDestination(isPresented: $showUpdate) { UpdatePage() }
+      .onChange(of: box.incoming?.id) { if $0 != nil { showUpdate = true } }
+      .onAppear { if box.incoming != nil { showUpdate = true } }
+      #if targetEnvironment(simulator)
+      .task {
+        if box.lan.simulation && ProcessInfo.processInfo.environment["GLOW_UPDATE"] == "1" { showUpdate=true }
+      }
+      #endif
     }
   }
 }
