@@ -10,7 +10,7 @@
 | 原厂 0199 或 RC7 直装 RC13 | [下载 RC13 安装助手 Preview 1](https://github.com/JasonShips/SU7-Glow/releases/download/rc13-kit-preview1/SU7-Glow-RC13-Kit-preview1.zip) · [接线、安装与恢复](tools/rc13/README.md) · [校验值](https://github.com/JasonShips/SU7-Glow/releases/tag/rc13-kit-preview1) |
 | 使用旧版 RC7 工具 | [下载 RC7 工具包 v2](https://github.com/JasonShips/SU7-Glow/releases/download/rc7-kit-v2/SU7-Glow-RC7-Kit-v2.zip) · [看接线图和操作步骤](tools/rc7/README.md) |
 | 已经装好，想绑定 iPhone | [安装 App、查编号、设置第一个联动](docs/app.md#phone) |
-| 写入中断，想恢复 | [先看助手提示，再选同一台盒子的备份](tools/rc7/README.md#restore) |
+| 写入中断，想恢复 | [RC13 同机备份恢复](tools/rc13/README.md#恢复原厂) · [RC7 恢复指南](tools/rc7/README.md#restore) |
 | 升级后一直在等待重启 | [查版本、启动记录和兼容性](docs/update.md) |
 
 **第一次用 RC13 助手，解压后打开 START-HERE.html。** 先选 4 准备底包或离线预演。选 2 会先双读备份，输入 RC13 确认后才写入。选 3 恢复原厂需要同机原厂备份。已运行 RC13 的盒子可直接选 5 查询。
