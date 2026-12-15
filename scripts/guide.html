@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SU7 Glow · 车外台架指南</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142339;--muted:#41566b;--blue:#005fbb;--line:#dbe3eb;--sea:#0d7869}
+body{margin:0;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f7fa;overflow-wrap:anywhere}
+main,header>div,nav>div{width:min(100% - 36px,980px);margin:auto}
+header{background:#0d2034;color:#fff;padding:32px 0 38px}
+.brand{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.06em;color:#c5d9ef}
+.logo{display:flex;gap:8px;align-items:center;font-weight:750;color:white;font-size:17px}
+.logo:before{content:"";width:29px;height:10px;transform:skew(-25deg);background:linear-gradient(90deg,#6ae3bd 30%,transparent 30% 36%,#65c6f6 36% 66%,transparent 66% 72%,#8b91ff 72%)}
+header h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.025em;margin:32px 0 2px;line-height:1.35}
+header p{margin:7px 0 23px;color:#c5d9ef}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.routes a{color:white;background:#1b3651;border:1px solid #39536b;padding:16px 20px;border-radius:14px;text-decoration:none}
+.routes a:first-child{background:#c7f7e9;color:#10392f;border-color:#c7f7e9}
+.routes strong{font-size:18px;display:block}
+.routes span{font-size:14px;opacity:.88}
+.routes a:hover{box-shadow:0 0 0 2px #60c9fc}
+nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+nav>div{display:flex;align-items:center;gap:22px;overflow:auto;white-space:nowrap;padding:12px 0;font-size:14px}
+nav a{font-weight:600;text-decoration:none}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(19px,4vw,42px);margin:24px 0;scroll-margin-top:70px}
+section h1{font-size:29px;line-height:1.4;margin:0 0 14px}
+section h2{margin:36px 0 14px;line-height:1.45;font-size:22px;scroll-margin-top:74px;border-top:1px solid var(--line);padding-top:28px}
+section h2:target{color:var(--sea)}
+section h2:first-child{margin-top:0;border:0;padding-top:0}
+p{margin:14px 0}
+li{margin:.5em 0;padding-left:3px}
+ol,ul{padding-left:1.55em}
+li::marker{color:var(--sea);font-weight:700}
+img{display:block;width:100%;height:auto;border-radius:12px}
+blockquote{padding:1px 17px;margin:20px 0;background:#fff4df;color:#673600;border-left:4px solid #e89a28;border-radius:0 10px 10px 0}
+table{width:100%;border-spacing:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:15px}
+tr:nth-child(even){background:#f5f8fb}
+th,td{vertical-align:top;text-align:left;padding:10px 14px}
+th{background:#e7eef5;color:#25415b}
+td:first-child{font-weight:600;width:32%}
+code{font-size:.91em;background:#e9f1f7;color:#183b5f;border-radius:4px;padding:.1em .25em;white-space:pre-wrap}
+pre{padding:14px;background:#e9f1f7;border-radius:10px;white-space:pre-wrap}
+footer{padding:8px 0 42px;color:var(--muted);font-size:14px}
+details summary{cursor:pointer;font-weight:650;color:var(--blue)}
+@media(max-width:670px){
+body{font-size:15px}header{padding:20px 0}.routes{grid-template-columns:1fr;gap:8px}
+.routes a{padding:10px 14px}.routes strong{font-size:16px}.brand{font-size:11px}
+header h1{margin-top:18px}header p{margin-bottom:15px}section{margin:16px 0}
+nav>div{gap:14px}th,td{padding:8px}table{font-size:14px}section h2{font-size:20px}
+section h1{font-size:23px}td:first-child{width:33%}}
+@media print{header,nav,footer{display:none}section{padding:0;border:0}body{background:white;font-size:11pt}
+h1,h2{break-after:avoid}tr,blockquote,img{break-inside:avoid}img{max-height:70vh;object-fit:contain}}
+</style>
+<body id="top">
+<header><div>
+<div class="brand"><div class="logo">SU7 Glow</div><span>RC7　/　工具包 v2</span></div>
+<h1>你现在要做哪一步？</h1>
+<p>仅限已与车辆断开的备用盒。首次操作先选 1，只备份、不写入。</p>
+<div class="routes">
+<a href="#kit"><strong>第一次接灯盒　→</strong><span>先看版本，再测电压和接线</span></a>
+<a href="#connect"><strong>已装好，要连手机　→</strong><span>查 8 位编号，绑定后试灯</span></a>
+<a href="#repair"><strong>写入出了问题　→</strong><span>按提示处理，先别拔电</span></a>
+</div>
+</div></header>
+<nav aria-label="快速跳转"><div><a href="#top">首页</a><a href="#prepare">准备</a><a href="#wires">接线图</a><a href="#backup">备份</a><a href="#install">安装</a><a href="#repair">恢复</a><a href="#help">排错</a><a href="#app">App 安装</a><a href="#connect">绑定</a><a href="#play">联动</a><a href="#update">升级</a></div></nav>
+<main>
+<section id="kit">{{kit}}</section>
+<section id="app">{{app}}</section>
+<section id="update">{{update}}</section>
+<footer>SU7 Glow · 非官方项目　<a href="#top">返回顶部 ↑</a>　<a href="https://github.com/JasonShips/SU7-Glow">查看源码</a><br>此页可离线阅读。下载安装文件和外部参考资料需要联网。请勿上传备份和设备编号。</footer>
+</main></body></html>

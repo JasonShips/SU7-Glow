@@ -28,7 +28,7 @@
 
 ## Mac 只读记录启动
 
-在仓库根目录安装依赖，之后可双击 [Observe-Mac.command](../tools/boot/Observe-Mac.command)。
+先下载并解压[完整源码](https://github.com/JasonShips/SU7-Glow/archive/refs/heads/main.zip)。只读记录工具随源码提供。请在包含 Makefile 的仓库根目录安装依赖，之后可双击 [Observe-Mac.command](../tools/boot/Observe-Mac.command)。
 
 ```sh
 python3 -m venv .venv
