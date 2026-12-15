@@ -6,3 +6,6 @@ tools/rc7/*.command text eol=lf
 tools/rc7/sections.json text eol=lf
 
 *.glow binary
+tools/rc13/*.cmd text eol=crlf
+tools/rc13/*.command text eol=lf
+tools/rc13/edits.json text eol=lf
